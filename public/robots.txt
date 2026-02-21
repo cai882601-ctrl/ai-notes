@@ -1,0 +1,23 @@
+# AI Notes - robots.txt
+# https://ai-notes.app
+
+User-agent: *
+Allow: /
+
+# Disallow admin and API routes
+Disallow: /api/
+Disallow: /auth/
+Disallow: /dashboard
+Disallow: /note/
+Disallow: /settings
+Disallow: /tasks
+Disallow: /calendar
+Disallow: /imagine
+Disallow: /shared
+
+# Allow search engines to crawl public pages
+Allow: /$
+Allow: /login
+
+# Sitemap location
+Sitemap: https://ai-notes.app/sitemap.xml

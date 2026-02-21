@@ -1,0 +1,1788 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+/* Forced Light Mode Preferences for Craft Replication */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-lora);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* Light Mode - Craft.do Style */
+:root {
+  --radius: 0.75rem;
+
+  /* Z-index Token System (FE-001) */
+  --z-sidebar: 30;
+  --z-header: 40;
+  --z-floating: 45;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-tooltip: 70;
+
+  /* Craft.do Color Palette (Spec 1.1) */
+  --craft-bg-primary: #EFF6FA;
+  --craft-bg-secondary: #FCFDFE;
+  --craft-bg-card: #FFFFFF;
+  --craft-bg-callout: #F4F4F4;
+  --craft-bg-hover: rgba(26, 28, 30, 0.03);
+  --craft-bg-active: rgba(26, 28, 30, 0.08);
+
+  --craft-text-primary: #1A1C1E;
+  --craft-text-secondary: rgba(26, 28, 30, 0.7);
+  --craft-text-muted: rgba(26, 28, 30, 0.55);
+
+  --craft-accent: #0088FF;
+  --craft-accent-light: rgba(0, 136, 255, 0.12);
+
+  --craft-border: rgba(26, 28, 30, 0.08);
+
+  /* Craft.do Radius (Spec 1.4, 10.0) */
+  --craft-radius-card: 12px;
+  --craft-radius-note: 16px;
+  --craft-radius-button: 10px;
+
+  /* Craft.do Animation (Spec 6.1) */
+  --craft-transition-fast: 150ms ease;
+  --craft-transition-normal: 200ms ease;
+  --craft-transition-slow: 300ms ease;
+
+  /* App Theme Override - Force Craft Light Mode */
+  --background: var(--craft-bg-primary);
+  --foreground: var(--craft-text-primary);
+  --card: var(--craft-bg-card);
+  --card-foreground: var(--craft-text-primary);
+  --popover: var(--craft-bg-card);
+  --popover-foreground: var(--craft-text-primary);
+  --primary: var(--craft-accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--craft-bg-hover);
+  --secondary-foreground: var(--craft-text-primary);
+  --muted: var(--craft-bg-callout);
+  --muted-foreground: var(--craft-text-secondary);
+  --accent: var(--craft-accent-light);
+  --accent-foreground: var(--craft-accent);
+  --destructive: #ef4444;
+  --border: var(--craft-border);
+  --input: var(--craft-border);
+  --ring: var(--craft-accent);
+
+  /* Legacy & Chart Colors (Preserved for compatibility) */
+  --color-blue: #3B82F6;
+  --color-purple: #8B5CF6;
+  --color-orange: #F97316;
+  --color-pink: #EC4899;
+  --color-cyan: #06B6D4;
+  --color-yellow: #F59E0B;
+  --chart-1: #22C55E;
+  --chart-2: #3B82F6;
+  --chart-3: #8B5CF6;
+  --chart-4: #F97316;
+  --chart-5: #EC4899;
+  --bg-warm: #FEF7ED;
+  --bg-cool: #EFF6FF;
+  --bg-purple: #F5F3FF;
+  --section-cream: #FDF6E3;
+  --section-lavender: #E0E7FF;
+  --section-mint: #D1FAE5;
+  --section-yellow: #FEF3C7;
+  --section-dark: #111827;
+  --sidebar: var(--craft-bg-secondary);
+  --sidebar-foreground: var(--craft-text-primary);
+  --sidebar-primary: var(--craft-accent);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--craft-bg-hover);
+  --sidebar-accent-foreground: var(--craft-text-primary);
+  --sidebar-border: rgba(0, 0, 0, 0.05);
+  --sidebar-ring: var(--craft-accent);
+}
+
+/* Force Dark Mode to use same variables for Phase 1 Replication */
+.dark {
+  --primary: #22C55E;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --accent: #14532d;
+  --accent-foreground: #bbf7d0;
+  --destructive: #dc2626;
+  --border: #262626;
+  --input: #262626;
+  --ring: #22C55E;
+  /* Colorful palette - brighter for dark mode */
+  --color-blue: #60A5FA;
+  --color-purple: #A78BFA;
+  --color-orange: #FB923C;
+  --color-pink: #F472B6;
+  --color-cyan: #22D3EE;
+  --color-yellow: #FBBF24;
+  /* Charts - multicolor */
+  --chart-1: #4ade80;
+  --chart-2: #60A5FA;
+  --chart-3: #A78BFA;
+  --chart-4: #FB923C;
+  --chart-5: #F472B6;
+  /* Background tints - subtle in dark mode */
+  --bg-warm: #0f0d0a;
+  --bg-cool: #0a0d14;
+  --bg-purple: #0d0a14;
+  /* Sidebar */
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #22C55E;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #14532d;
+  --sidebar-accent-foreground: #bbf7d0;
+  --sidebar-border: #262626;
+  --sidebar-ring: #22C55E;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Spec 1.2: Font System */
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Cleaned up Sci-Fi Effects */
+@layer utilities {
+  .text-craft-primary {
+    color: var(--craft-text-primary);
+  }
+
+  .text-craft-secondary {
+    color: var(--craft-text-secondary);
+  }
+
+  .text-craft-muted {
+    color: var(--craft-text-muted);
+  }
+
+  .bg-craft-card {
+    background-color: var(--craft-bg-card);
+  }
+
+  .bg-craft-secondary {
+    background-color: var(--craft-bg-secondary);
+  }
+
+  .bg-craft-hover {
+    background-color: var(--craft-bg-hover);
+  }
+
+  .bg-craft-active {
+    background-color: var(--craft-bg-active);
+  }
+
+  .border-craft {
+    border-color: var(--craft-border);
+  }
+
+  /* Spec 3.1: Editor Card Shadow (3 layers) */
+  .shadow-craft-editor {
+    box-shadow:
+      rgba(0, 0, 0, 0.08) 0px 8px 24px 0px,
+      rgba(0, 0, 0, 0.04) 0px 8px 12px -6px,
+      rgba(0, 0, 0, 0.03) 0px 0px 0px 1px;
+  }
+
+  /* Spec 3.2: Note Card Shadow (Dashboard) */
+  .shadow-craft-note {
+    box-shadow:
+      rgba(0, 0, 0, 0.04) 0px 1px 2px 0px;
+  }
+
+  .shadow-craft-note:hover {
+    box-shadow:
+      rgba(0, 0, 0, 0.08) 0px 4px 12px 0px,
+      rgba(0, 0, 0, 0.02) 0px 0px 0px 1px;
+  }
+
+  /* Glass effect for cards */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* Markdown Preview Styles */
+.prose-custom {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-links: #22C55E;
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-bg: var(--card);
+}
+
+/* CodeMirror Custom Theme */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 14px;
+}
+
+.cm-editor .cm-content {
+  padding: 16px;
+}
+
+.cm-editor .cm-gutters {
+  background: transparent;
+  border-right: 1px solid var(--border);
+}
+
+.dark .cm-editor {
+  background: var(--card);
+}
+
+/* Scrollbar Styling - Subtle & Elegant */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Sidebar-specific subtle scrollbar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.08) transparent;
+}
+
+/* Animation Keyframes */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Typing animation for AI responses */
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+  color: var(--primary);
+}
+
+/* Neural Network Background */
+.neural-bg-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.neural-bg-container canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Hero section with neural background */
+.hero-neural {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #0a0a0a, #0f0f0f);
+}
+
+.hero-neural::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, var(--background), transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Cyan glow accent */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3),
+    0 0 40px rgba(6, 182, 212, 0.1);
+}
+
+/* Green-cyan gradient glow */
+.glow-gradient {
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.2),
+    0 0 60px rgba(6, 182, 212, 0.1);
+}
+
+/* Gradient text green to cyan */
+.gradient-text-gc {
+  background: linear-gradient(135deg, #22C55E 0%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer effect for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(34, 197, 94, 0.1) 50%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Smooth scroll behavior - only when user has no motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+/* Disable overscroll bounce effect */
+body {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+}
+
+/* Optimize scroll performance */
+.overscroll-none {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+}
+
+/* Optimize for reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .neural-bg-container {
+    display: none;
+  }
+}
+
+/* ============================================
+   Colorful Visual Redesign Styles
+   ============================================ */
+
+/* Glass morphism effects */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.dark .glass-card {
+  background: rgba(20, 20, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glass-card-hover:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.dark .glass-card-hover:hover {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Glass header */
+.glass-header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass-header {
+  background: rgba(10, 10, 10, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Multicolor gradients */
+.gradient-multicolor {
+  background: linear-gradient(135deg,
+      #22C55E 0%,
+      #3B82F6 25%,
+      #8B5CF6 50%,
+      #EC4899 75%,
+      #F97316 100%);
+}
+
+.gradient-text-multi {
+  background: linear-gradient(135deg,
+      #22C55E 0%,
+      #3B82F6 33%,
+      #8B5CF6 66%,
+      #EC4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #F97316 0%, #EC4899 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cool {
+  background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Color-specific glows */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.1);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3), 0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3), 0 0 40px rgba(249, 115, 22, 0.1);
+}
+
+.glow-pink {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.3), 0 0 40px rgba(236, 72, 153, 0.1);
+}
+
+/* Bento grid */
+.bento-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Bento items with different spans */
+.bento-item-wide {
+  grid-column: span 2;
+}
+
+.bento-item-tall {
+  grid-row: span 2;
+}
+
+.bento-item-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Hero section - colorful version */
+.hero-colorful {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-cool) 50%, var(--bg-purple) 100%);
+}
+
+.dark .hero-colorful {
+  background: linear-gradient(135deg, #0a0a0a 0%, #0a0d14 50%, #0d0a14 100%);
+}
+
+.hero-colorful::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, var(--background), transparent);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Sidebar styles */
+.dashboard-sidebar {
+  width: 260px;
+  min-height: calc(100vh - 64px);
+  border-right: 1px solid var(--border);
+  background: var(--sidebar);
+}
+
+.dark .dashboard-sidebar {
+  background: var(--sidebar);
+  border-right-color: var(--border);
+}
+
+/* Colorful badge styles */
+.badge-blue {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3B82F6;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-purple {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8B5CF6;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.badge-orange {
+  background: rgba(249, 115, 22, 0.1);
+  color: #F97316;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.badge-pink {
+  background: rgba(236, 72, 153, 0.1);
+  color: #EC4899;
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+.badge-cyan {
+  background: rgba(6, 182, 212, 0.1);
+  color: #06B6D4;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* Animated gradient border - colorful version */
+.animated-border-colorful {
+  position: relative;
+  background: linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(135deg, #22C55E, #3B82F6, #8B5CF6, #EC4899, #22C55E) border-box;
+  border: 2px solid transparent;
+  background-size: 100% 100%, 300% 300%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%, 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%, 100% 50%;
+  }
+}
+
+/* Floating animation for decorative elements */
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+/* Welcome card gradient */
+.welcome-gradient {
+  background: linear-gradient(135deg,
+      rgba(34, 197, 94, 0.1) 0%,
+      rgba(59, 130, 246, 0.1) 50%,
+      rgba(139, 92, 246, 0.1) 100%);
+}
+
+.dark .welcome-gradient {
+  background: linear-gradient(135deg,
+      rgba(34, 197, 94, 0.15) 0%,
+      rgba(59, 130, 246, 0.15) 50%,
+      rgba(139, 92, 246, 0.15) 100%);
+}
+
+/* Horizontal scroll animations for carousels */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 40s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 40s linear infinite;
+}
+
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   Craft.do Style Landing Page
+   ============================================ */
+
+/* Serif heading typography */
+.font-serif {
+  font-family: var(--font-lora), Georgia, 'Times New Roman', serif;
+}
+
+.heading-serif {
+  font-family: var(--font-lora), Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.heading-serif-normal {
+  font-family: var(--font-lora), Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Section backgrounds */
+.bg-section-cream {
+  background-color: var(--section-cream);
+}
+
+.bg-section-lavender {
+  background-color: var(--section-lavender);
+}
+
+.bg-section-mint {
+  background-color: var(--section-mint);
+}
+
+.bg-section-yellow {
+  background-color: var(--section-yellow);
+}
+
+.bg-section-dark {
+  background-color: var(--section-dark);
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  position: relative;
+}
+
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/landing/paper-texture.png');
+  background-repeat: repeat;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.paper-texture>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dark mode adjustments for sections */
+.dark .bg-section-cream {
+  background-color: #1a1814;
+}
+
+.dark .bg-section-lavender {
+  background-color: #1a1a2e;
+}
+
+.dark .bg-section-mint {
+  background-color: #0f1f1a;
+}
+
+.dark .bg-section-yellow {
+  background-color: #1f1a0f;
+}
+
+.dark .paper-texture::before {
+  opacity: 0.1;
+  filter: invert(1);
+}
+
+/* Quote styling */
+.quote-serif {
+  font-family: var(--font-lora), Georgia, serif;
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.quote-serif::before {
+  content: '"';
+  font-size: 1.5em;
+  line-height: 0;
+  vertical-align: -0.25em;
+}
+
+.quote-serif::after {
+  content: '"';
+  font-size: 1.5em;
+  line-height: 0;
+  vertical-align: -0.25em;
+}
+
+/* User card styles */
+.user-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.user-card-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Hide scrollbar for carousels */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Line icon style */
+.line-icon {
+  stroke-width: 1.5;
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Pricing card styles */
+.pricing-card-free {
+  background-color: white;
+  position: relative;
+}
+
+.pricing-card-free::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/landing/paper-texture.png');
+  background-repeat: repeat;
+  opacity: 0.3;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.pricing-card-plus {
+  background-color: var(--section-dark);
+  color: white;
+}
+
+.dark .pricing-card-free {
+  background-color: #1f1f1f;
+}
+
+.dark .pricing-card-free::before {
+  opacity: 0.1;
+  filter: invert(1);
+}
+
+/* ============================================
+   Document Styling (Craft.do Style Tab)
+   ============================================ */
+
+@layer utilities {
+
+  /* Background Colors - using !important to override Tailwind */
+  .doc-bg-default {
+    background-color: transparent !important;
+  }
+
+  .doc-bg-cream {
+    background-color: #FDF6E3 !important;
+  }
+
+  .doc-bg-lavender {
+    background-color: #E0E7FF !important;
+  }
+
+  .doc-bg-mint {
+    background-color: #D1FAE5 !important;
+  }
+
+  .doc-bg-peach {
+    background-color: #FEE2E2 !important;
+  }
+
+  .doc-bg-sky {
+    background-color: #DBEAFE !important;
+  }
+
+  /* Dark mode background adjustments */
+  .dark .doc-bg-cream {
+    background-color: #1a1814 !important;
+  }
+
+  .dark .doc-bg-lavender {
+    background-color: #1a1a2e !important;
+  }
+
+  .dark .doc-bg-mint {
+    background-color: #0f1f1a !important;
+  }
+
+  .dark .doc-bg-peach {
+    background-color: #1f1414 !important;
+  }
+
+  .dark .doc-bg-sky {
+    background-color: #0f1a1f !important;
+  }
+
+  /* Font Families */
+  .doc-font-default {
+    font-family: var(--font-geist-sans), system-ui, sans-serif !important;
+  }
+
+  .doc-font-serif {
+    font-family: Georgia, 'Times New Roman', serif !important;
+  }
+
+  .doc-font-mono {
+    font-family: var(--font-geist-mono), 'JetBrains Mono', ui-monospace, monospace !important;
+  }
+
+  .doc-font-round {
+    font-family: var(--font-nunito), 'Nunito', system-ui, sans-serif !important;
+  }
+}
+
+/* Divider Styles */
+.divider-line {
+  border: none;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.2;
+}
+
+.divider-washi {
+  border: none;
+  height: 4px;
+  background-image: repeating-linear-gradient(90deg,
+      currentColor 0px,
+      currentColor 2px,
+      transparent 2px,
+      transparent 6px);
+  opacity: 0.3;
+}
+
+.divider-doodle {
+  border: none;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='8' viewBox='0 0 100 8'%3E%3Cpath d='M0 4 Q 5 0, 10 4 T 20 4 T 30 4 T 40 4 T 50 4 T 60 4 T 70 4 T 80 4 T 90 4 T 100 4' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.5;
+}
+
+/* Style Panel UI */
+.style-panel-section {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.style-panel-section:last-child {
+  border-bottom: none;
+}
+
+.style-panel-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+}
+
+/* Color swatch */
+.color-swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 2px solid transparent;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
+/* Font selector button */
+.font-selector-btn {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.font-selector-btn:hover {
+  background: var(--accent);
+}
+
+.font-selector-btn.selected {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+/* Divider selector */
+.divider-selector {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--background);
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.divider-selector:hover {
+  background: var(--accent);
+}
+
+.divider-selector.selected {
+  background: var(--accent);
+  border-color: var(--primary);
+}
+
+/* Image upload status styles */
+.ProseMirror img[data-upload-status="uploading"] {
+  opacity: 0.7;
+  position: relative;
+}
+
+.ProseMirror img[data-upload-status="uploading"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%);
+  animation: image-upload-shimmer 1.5s infinite;
+}
+
+@keyframes image-upload-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ProseMirror img[data-upload-status="error"] {
+  opacity: 0.5;
+  outline: 2px dashed var(--destructive);
+  outline-offset: 2px;
+}
+
+/* Wrapper for upload indicator overlay */
+.tiptap-image-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.tiptap-image-wrapper.uploading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 10;
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ============================================
+   Paragraph Spacing - Craft.do style (tighter)
+   ============================================ */
+.ProseMirror p {
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+.ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+
+.ProseMirror p + p {
+  margin-top: 0.25em;
+}
+
+/* Lists have tighter spacing */
+.ProseMirror ul,
+.ProseMirror ol {
+  margin-top: 0.25em;
+  margin-bottom: 0.5em;
+}
+
+.ProseMirror li {
+  margin-bottom: 0.125em;
+}
+
+.ProseMirror li p {
+  margin-bottom: 0.125em;
+}
+
+/* ============================================
+   Task List (Checkbox) Styles - macOS Notes风格
+   ============================================ */
+.ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0;
+}
+
+.ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid var(--craft-border);
+  border-radius: 4px;
+  cursor: pointer;
+  appearance: none;
+  background: white;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"]:hover {
+  border-color: var(--craft-accent);
+}
+
+.ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
+  background: var(--craft-accent);
+  border-color: var(--craft-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-size: 10px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  text-decoration: line-through;
+  color: var(--craft-text-muted);
+}
+
+/* Nested task lists */
+.ProseMirror ul[data-type="taskList"] ul[data-type="taskList"] {
+  margin-left: 1.5rem;
+}
+
+/* ============================================
+   Table Styles - Craft.do风格表格
+   ============================================ */
+.ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--craft-border);
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  min-width: 80px;
+  border: 1px solid var(--craft-border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.ProseMirror th {
+  background-color: var(--craft-bg-secondary);
+  font-weight: 600;
+  text-align: left;
+  color: var(--craft-text-primary);
+}
+
+.ProseMirror td {
+  background-color: white;
+}
+
+/* Selected cell */
+.ProseMirror .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--craft-accent-light);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Table resize handle */
+.ProseMirror .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--craft-accent);
+  cursor: col-resize;
+  z-index: 20;
+}
+
+.ProseMirror.resize-cursor {
+  cursor: col-resize;
+}
+
+/* Table row hover */
+.ProseMirror tr:hover td {
+  background-color: var(--craft-bg-hover);
+}
+
+.ProseMirror tr:hover th {
+  background-color: var(--craft-bg-active);
+}
+
+/* ============================================
+   Craft.do Style Editor - Ethereal Elevation
+   ============================================ */
+
+/* Gradient background - 渐变背景 */
+.craft-bg {
+  background: linear-gradient(180deg,
+      #E8F4FD 0%,
+      /* 浅蓝色起始 */
+      #F5FAFD 50%,
+      /* 近白过渡 */
+      #FFFFFF 100%
+      /* 纯白结束 */
+    );
+  min-height: 100vh;
+}
+
+.dark .craft-bg {
+  background: linear-gradient(180deg,
+      #0f1419 0%,
+      /* 深蓝黑起始 */
+      #0a0a0a 50%,
+      /* 近黑过渡 */
+      #0a0a0a 100%
+      /* 纯黑结束 */
+    );
+}
+
+/* Editor card container - 卡片式编辑器容器 */
+.craft-editor-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 48px;
+  max-width: 800px;
+  margin: 32px auto;
+
+  /* 核心：三层阴影营造立体感 */
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 15px -3px rgba(0, 0, 0, 0.08),
+    0 25px 50px -12px rgba(0, 0, 0, 0.12);
+
+  /* Smooth transitions */
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.craft-editor-card:hover {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.06),
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 30px 60px -15px rgba(0, 0, 0, 0.15);
+}
+
+.dark .craft-editor-card {
+  background: #141414;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.2),
+    0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.dark .craft-editor-card:hover {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.25),
+    0 10px 15px -3px rgba(0, 0, 0, 0.35),
+    0 30px 60px -15px rgba(0, 0, 0, 0.5);
+}
+
+/* Wide page mode */
+.craft-editor-card.wide {
+  max-width: 1100px;
+}
+
+/* Borderless editor inside card */
+.craft-editor-card .ProseMirror {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: auto !important;
+  caret-color: var(--craft-text-primary);
+}
+
+/* Remove border from TiptapEditor wrapper when inside craft card */
+.craft-editor-card>div:has(.ProseMirror) {
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+/* Toolbar styling inside craft card */
+.craft-editor-card .tiptap-toolbar {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0 0 16px 0;
+  margin-bottom: 24px;
+}
+
+.dark .craft-editor-card .tiptap-toolbar {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Responsive padding */
+@media (max-width: 768px) {
+  .craft-editor-card {
+    padding: 24px;
+    margin: 16px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .craft-editor-card {
+    padding: 16px;
+    margin: 8px;
+    border-radius: 12px;
+  }
+}
+
+/* ============================================
+   Craft.do Sidebar - Frosted Glass Effect
+   ============================================ */
+
+/* Sidebar container with frosted glass */
+.craft-sidebar {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .craft-sidebar {
+  background: rgba(20, 20, 20, 0.85);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Table of Contents styles */
+.toc-item {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  border: none;
+  background: transparent;
+}
+
+.toc-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--foreground);
+}
+
+.dark .toc-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.toc-item.active {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--primary);
+}
+
+/* Indentation levels */
+.toc-level-1 {
+  padding-left: 12px;
+  font-weight: 500;
+}
+
+.toc-level-2 {
+  padding-left: 28px;
+}
+
+.toc-level-3 {
+  padding-left: 44px;
+  font-size: 0.8125rem;
+}
+
+/* Heading highlight effect when scrolled to */
+.toc-highlight {
+  animation: heading-highlight 1.5s ease-out;
+}
+
+@keyframes heading-highlight {
+  0% {
+    background-color: rgba(34, 197, 94, 0.2);
+  }
+
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Sidebar content area adjustment */
+.craft-sidebar-open {
+  padding-left: 240px;
+}
+
+@media (max-width: 768px) {
+  .craft-sidebar-open {
+    padding-left: 0;
+  }
+}
+
+/* ============================================
+   Craft.do View Switcher - Bottom Floating Bar
+   ============================================ */
+
+/* Floating switcher container */
+.craft-view-switcher {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .craft-view-switcher {
+  background: rgba(30, 30, 30, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Switcher button */
+.view-switcher-btn {
+  color: var(--muted-foreground);
+}
+
+.view-switcher-btn:hover {
+  color: var(--foreground);
+}
+
+/* Active state */
+.view-switcher-btn-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+.dark .view-switcher-btn-active {
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.4);
+}
+
+/* ============================================
+   Craft.do Style Sidebar - Right Panel
+   ============================================ */
+
+/* Right sidebar with frosted glass */
+.style-sidebar {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dark .style-sidebar {
+  background: rgba(20, 20, 20, 0.85);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Content area adjustment for right sidebar */
+.style-sidebar-open {
+  padding-right: 256px;
+}
+
+@media (max-width: 768px) {
+  .style-sidebar-open {
+    padding-right: 0;
+  }
+}
+
+/* ============================================
+   Backdrop Styles (Canvas Background Layer)
+   ============================================ */
+
+@layer utilities {
+  /* Solid Color Backdrops */
+  .backdrop-default {
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+  }
+
+  .backdrop-sky {
+    background: linear-gradient(180deg, #E3F2FD 0%, #F0F7FF 100%);
+  }
+
+  .backdrop-lavender {
+    background: linear-gradient(180deg, #EDE7F6 0%, #F8F5FF 100%);
+  }
+
+  .backdrop-mint {
+    background: linear-gradient(180deg, #E8F5E9 0%, #F5FFF6 100%);
+  }
+
+  .backdrop-sand {
+    background: linear-gradient(180deg, #FFF8E1 0%, #FFFDF5 100%);
+  }
+
+  .backdrop-rose {
+    background: linear-gradient(180deg, #FCE4EC 0%, #FFF5F8 100%);
+  }
+
+  /* Texture Backdrops - Pure CSS Implementation */
+  .backdrop-texture-paper {
+    background-color: #FDFBF7;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .backdrop-texture-canvas {
+    background-color: #FAF9F6;
+    background-image:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+      linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  .backdrop-texture-linen {
+    background-color: #F8F6F1;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.015) 2px, rgba(0, 0, 0, 0.015) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.015) 2px, rgba(0, 0, 0, 0.015) 4px);
+  }
+
+  .backdrop-texture-grain {
+    background-color: #FAFAFA;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.7' numOctaves='3' seed='15' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .backdrop-texture-marble {
+    background: linear-gradient(135deg,
+        #FAFAFA 0%,
+        #F5F5F5 25%,
+        #FAFAFA 50%,
+        #F0F0F0 75%,
+        #FAFAFA 100%);
+    background-size: 400% 400%;
+    animation: marble-flow 20s ease infinite;
+  }
+
+  @keyframes marble-flow {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Preset Image Backdrops - CSS Gradient Generated */
+  .backdrop-image-gradient-mesh {
+    background:
+      radial-gradient(at 40% 20%, rgba(147, 197, 253, 0.3) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(167, 139, 250, 0.25) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(196, 181, 253, 0.2) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, rgba(134, 239, 172, 0.2) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(253, 186, 116, 0.25) 0px, transparent 50%),
+      radial-gradient(at 80% 100%, rgba(252, 165, 165, 0.2) 0px, transparent 50%),
+      linear-gradient(180deg, #FAFAFA 0%, #FFFFFF 100%);
+  }
+
+  .backdrop-image-waves {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23E0E7FF' fill-opacity='0.5' d='M0,160L48,170.7C96,181,192,203,288,186.7C384,171,480,117,576,112C672,107,768,149,864,165.3C960,181,1056,171,1152,144C1248,117,1344,75,1392,53.3L1440,32L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E") no-repeat top center,
+      linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    background-size: 100% auto, 100% 100%;
+  }
+
+  .backdrop-image-clouds {
+    background:
+      radial-gradient(ellipse 100% 50% at 50% 0%, rgba(255, 255, 255, 0.9) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 20% 20%, rgba(255, 255, 255, 0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 30% at 80% 30%, rgba(255, 255, 255, 0.7) 0%, transparent 60%),
+      linear-gradient(180deg, #E3F2FD 0%, #F5FAFF 50%, #FFFFFF 100%);
+  }
+
+  .backdrop-image-aurora {
+    background:
+      linear-gradient(180deg,
+        rgba(134, 239, 172, 0.15) 0%,
+        rgba(147, 197, 253, 0.1) 25%,
+        rgba(196, 181, 253, 0.1) 50%,
+        rgba(252, 165, 165, 0.08) 75%,
+        transparent 100%),
+      linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 100%);
+  }
+
+  .backdrop-image-grid {
+    background-color: #FAFAFA;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Custom Image Backdrop (applied via inline style) */
+  .backdrop-custom-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Global focus-visible styles for accessibility */
+*:focus-visible {
+  outline: 2px solid rgb(59 130 246 / 0.5);
+  outline-offset: 2px;
+}
+
+/* Skip to content link */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 9999;
+}
+.skip-to-content:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  padding: 8px 16px;
+  background: white;
+  color: #1a1a1a;
+  border: 2px solid rgb(59 130 246);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  text-decoration: none;
+}
